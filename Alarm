@@ -1,0 +1,30 @@
+import winsound
+import time
+
+
+def beep_alarm():
+    for repeates in range(7):
+        winsound.Beep(3000, 500)
+        winsound.Beep(6000, 300)
+
+
+        timeDuration = int(input("Duration in seconds"))
+
+        hours, minutes, seconds = 0, 0, 0
+        for i in range(timeDuration):
+            print('\n' * 100)
+
+            seconds += 1
+            if seconds == 60:
+               minutes += 1
+               seconds = 0
+            if minutes == 60:
+                hours += 1
+                minutes = 0
+
+                print(str(hours) + ':' + str(minutes) + ':')   
+                time.sleep(1)
+
+
+if __name__ == '__main__':
+    beep_alarm()                
